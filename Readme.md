@@ -4,11 +4,17 @@
   ## Modèle des tables:
    La base de données est composée de 7 tables:
     - **categorie**: categoried(pk), nom (unique).
+
     -**plante**: planted(pk); nom , prix-vente , stock , seuil-alerte.
+
     -**founisseur**: Fournisd(pk) ; nom , ville , téléphone.
+
     -**commande**: commanded(pk) ; date , statut .
+
     -**client**:clientd(pk); nom , ville , téléphone , email(unique)
+
     -**plante-fournisseur**: palnted (PK,FK1) , Fournisd (PK,FK2); prix-achats.
+    
     -**commande-plante**: palnted (PK,FK1) , commanded (PK,FK2); quantité , prix-unitaire.
 
 
