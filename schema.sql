@@ -6,10 +6,10 @@ DROP TABLE IF EXISTS Commande;
 DROP TABLE IF EXISTS Client;
 DROP TABLE IF EXISTS Plante;
 DROP TABLE IF EXISTS Fournisseur;
-DROP TABLE IF EXISTS Catégorie;
+DROP TABLE IF EXISTS Categorie;
 
 
-CREATE TABLE Catégorie(
+CREATE TABLE Categorie(
     id INT PRIMARY KEY AUTO_INCREMENT,
     nom varchar(100) NOT NULL UNIQUE
 );
@@ -20,8 +20,8 @@ CREATE TABLE Plante(
     prix_vente DECIMAL(10,2) NOT NULL CHECK(prix_vente > 0) ,
     stock INT NOT NULL DEFAULT 0  ,
     seuil_alerte INT NOT NULL DEFAULT 5 ,
-      Catégoried INT,
-     FOREIGN KEY (Catégoried) REFERENCES Catégorie(id) 
+      Categoried INT,
+     FOREIGN KEY (Categoried) REFERENCES Categorie(id) 
 );
 
 
@@ -53,9 +53,9 @@ CREATE TABLE Commande(
 
 
 CREATE TABLE Commande_Plante(
- Commande_id INT NOT NULL,
- plante_id INT NOT NULL,
-    quantité DECIMAL(8,2) NOT NULL CHECK(quantité>0) ,
+ Commanded INT NOT NULL,
+ planted INT NOT NULL,
+    quantite DECIMAL(8,2) NOT NULL CHECK(quantite>0) ,
     prix_unitaire DECIMAL(10,2) NOT NULL,
     PRIMARY KEY (planted,Commanded),
     FOREIGN KEY (planted) REFERENCES Plante(id),
@@ -66,8 +66,8 @@ CREATE TABLE Commande_Plante(
 
 
 CREATE TABLE Fournisseur_Plante(
-   plante_id INT,
-     Fournis_id INT,
+   planted INT,
+     Fournisd INT,
     prix_achat DECIMAL(10,2) NOT NULL,
     PRIMARY KEY (planted,Fournisd),
     FOREIGN KEY (planted) REFERENCES Plante(id),
